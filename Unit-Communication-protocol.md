@@ -28,6 +28,7 @@ The frame format is as follows:
 
 ### Message data error detection
 
-It is based on Checksum:
+It is based on **Checksum**:
 The first 10 bytes are sum on decimal format (0 - 2560) and tis value is stored on the last two bytes.
-Yo know if the message is valid, unitCommunication class sum (decimal format)of the first 10 bytes and then the value is compared to the value on the last two bytes (V0 and V1).
+
+To know if the message is valid, unitCommunication class sum (decimal format)of the first 10 bytes and then the value is compared to the value on the last two bytes (V0 and V1).
