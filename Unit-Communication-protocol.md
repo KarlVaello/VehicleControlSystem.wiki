@@ -1,4 +1,4 @@
-### Introduction
+## Introduction
 The data transfer set for VCS is based on a multipoint network that allows receiving and sending the information of all the units of the vehicle.
 
 It is based on RS-485 as a physical layer and has its own data exchange and interpretation protocol. In addition the system has implemented in its software a quality control of data that prevents the input of incorrect data in the system.
@@ -6,8 +6,9 @@ It is based on RS-485 as a physical layer and has its own data exchange and inte
 On the CCU software the class >unitCommunication> she is responsible for performing all data exchange processes.
 
 
-### Data protocol
-It is based on the exchange of 12-byte strings (12 * 8 = 96 bits).
+## Data protocol
+It is based on the exchange of 12-byte frame (12 * 8 = 96 bits).
+The frame format is as follows:
 
 |**Pos**| **Field name** |**Length (bits) **| **Purpose**             |
 |:-----:| :------------- |:-----------------|:------------------------|
@@ -25,3 +26,8 @@ It is based on the exchange of 12-byte strings (12 * 8 = 96 bits).
 | 12    | V1             | 8 bits           | 2nd byte of verification|
 
 
+# Message data error detection
+
+It is based on Checksum:
+The first 10 bytes are sum on decimal format (0 - 2560) and tis value is stored on the last two bytes.
+Yo know if the message is valid, unitCommunication class sum (decimal format)of the first 10 bytes and then the value is compared to the value on the last two bytes (V0 and V1).
