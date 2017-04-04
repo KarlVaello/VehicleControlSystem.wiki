@@ -26,7 +26,7 @@ The frame format is as follows:
 | 12    | V1             | 8 bits           | 2nd byte of verification|
 
 
-# Message data error detection
+### Message data error detection
 
 It is based on Checksum:
 The first 10 bytes are sum on decimal format (0 - 2560) and tis value is stored on the last two bytes.
