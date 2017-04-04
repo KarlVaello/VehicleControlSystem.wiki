@@ -3,7 +3,9 @@ The data transfer set for VCS is based on a multipoint network that allows recei
 
 It is based on RS-485 as a physical layer and has its own data exchange and interpretation protocol. In addition the system has implemented in its software a quality control of data that prevents the input of incorrect data in the system.
 
-On the CCU software the class >unitCommunication> she is responsible for performing all data exchange processes.
+![](VCS/Documentation/UnitCommunication_diagram.png)
+
+On the CCU software the class <unitCommunication> she is responsible for performing all data exchange processes.
 
 
 ## Data protocol
