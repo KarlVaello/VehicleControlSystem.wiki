@@ -9,7 +9,7 @@ On the CCU software the class <unitCommunication>, responsible for performing al
 
 
 ## Data protocol
-It is based on the exchange of 12-byte frame (12 * 8 = 96 bits).
+It is based on the exchange of 14-byte frame (14 * 8 = 112 bits).
 The frame format is as follows:
 
 |**Pos**| **Field name** |**Length (bits) **| **Purpose**             |
@@ -28,6 +28,22 @@ The frame format is as follows:
 | 12    | V0             | 8 bits           | 1st byte of verification|
 | 13    | V1             | 8 bits           | 2nd byte of verification|
 | 14    | End Frame      | 8 bits           | 0x00                    |
+
+Start Frame: it is the first bite that is send. The fist bite mark the start of a message, all modules are in reading mode, so if one module read this bite will not send a communication. There is a possibility that two (or more) modules send a message at exactly same time so it is the unique form of collision we will find. 
+The next 7 bits represents message priority, priority help us to discard messages in case of collision.
+
+Receiver ID: Represents the receiver of the message. For example, CCU has 0x00 as a ID, EmCU 0x00...
+
+Source ID: Represents who send the message.
+
+Data ID: Data specification.
+
+D0-D6: Data ()
+
+V0 and V1: Verification bits, represent the sum (bite sum) of all data bits, if receiver sum al data bits and it is different of the sum on verification bits, data is corrupted. More info on :Message data error detection: section
+
+End Frame: Represent the end of a message, al bits 0.
+
 
 
 ### Message data error detection
