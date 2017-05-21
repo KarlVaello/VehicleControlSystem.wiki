@@ -40,7 +40,7 @@ Data ID: Data specification.
 
 D0-D6: Data ()
 
-V0 and V1: Verification bits, represent the sum (bite sum) of all data bits, if receiver sum al data bits and it is different of the sum on verification bits, data is corrupted. More info on :Message data error detection: section
+V0 and V1: Verification bits. More info on :Message data error detection: section
 
 End Frame: Represent the end of a message, al bits 0.
 
@@ -51,4 +51,4 @@ End Frame: Represent the end of a message, al bits 0.
 It is based on **Checksum**:
 The first 10 bytes are sum on decimal format (0 - 2560) and tis value is stored on the last two bytes.
 
-To know if the message is valid, unitCommunication class sum (decimal format)of the first 10 bytes and then the value is compared to the value on the last two bytes (V0 and V1).
+To know if the message is valid, unitCommunication class sum (decimal format) of the 2 to 11 bytes and then the value is compared to the value on the verification bytes (V0 and V1).
