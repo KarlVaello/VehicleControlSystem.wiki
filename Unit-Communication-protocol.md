@@ -5,16 +5,21 @@ The meta is get the quickest and reliable communication as posible. Some message
 
 It is based on RS-485 as a physical layer and has its own data exchange and interpretation protocol. In addition the system has implemented in its software a quality control of data that prevents the input of incorrect data in the system.
 
+This system has two separate communication sites, one dedicated to the movement and control of the vehicle and another to comfort. This division gives stability and stability for a correct operation of the propulsion system.
+
 ![](https://github.com/KarlVaello/VCS/blob/master/Documentation/UnitCommunication_diagram.png)
 
-On the CCU software the class <unitCommunication>, responsible for performing all data exchange processes.
+Each communication is formed by two pairs of twisted wires. One of the pairs is dedicated for the data transfer and another for the reception.
 
+The data transmission is controlled by software and depends on the rest of the modules, one module can not send information at the same time as another. And when a module is sent information the rest will wait for it to finish sending information.
+
+On the CCU software the class <unitCommunication>, responsible for performing all data exchange processes.
 
 ## Data protocol
 It is based on the exchange of 14-byte frame (15 * 8 = 120 bits).
 The frame format is as follows:
 
-|**Pos**| **Field name** |**Length (bits) **| **Purpose**             |
+|**Pos**| **Field name** |**Length (bits)** | **Purpose**             |
 |:-----:| :------------- |:-----------------|:------------------------|
 | 1     | Start Frame    | 8 bits           | Start frame             |
 | 2     | Receiver ID    | 8 bits           | Receiver of the message.|
